@@ -1,0 +1,219 @@
+.pageWrapper {
+    background-color: #FFF9F2;
+    min-height: 100vh;
+    font-family: 'Montserrat', sans-serif;
+    padding: 0;
+    margin: 0;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+    min-height: 100vh;
+    margin-top: 70px;
+}
+
+.title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    text-align: center;
+    color: #BF865A;
+}
+.headerContainer {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 2rem 0;
+    text-align: center;
+}
+
+.mainTitle {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #485C65;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.subTitle {
+    font-size: 1rem;
+    color: #6E8894;
+    font-family: 'Montserrat', sans-serif;
+    margin-bottom: 2rem;
+}
+
+
+.stepContainer {
+    background: white;
+    border-radius: 30px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.progressSteps {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.stepIndicator {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+.stepActive {
+    background: #F2CD9D;
+    color: white;
+}
+
+.stepInactive {
+    background: #FBEEDD;
+    color: #636E72;
+}
+
+.section {
+    margin-bottom: 1.5rem;
+}
+
+.sectionTitle {
+    font-size: 1.5rem;
+    font-weight: 500;
+    
+    margin-bottom: 0.5rem;
+    color: #000000;
+}
+
+.sectionSubtitle {
+    color: #485C65;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.radioGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.radioLabel {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem;
+    border: 2px solid #DFE6E9;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.radioLabel:hover {
+    border-color: #BF865A;
+}
+
+.checkboxGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.checkboxLabel {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    border: 2px solid #DFE6E9;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.checkboxLabel:hover {
+    border-color: #BF865A;
+}
+
+.textInput {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid #DFE6E9;
+    border-radius: 8px;
+    font-size: 1rem;
+    margin-top: 0.5rem;
+}
+
+.textarea {
+    width: 100%;
+    min-height: 8rem;
+    padding: 1rem;
+    border: 2px solid #DFE6E9;
+    border-radius: 8px;
+    font-size: 1rem;
+    resize: vertical;
+}
+
+.fileUpload {
+    display: block;
+    border: 2px dashed #B2BEC3;
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: center;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: all 0.2s;
+}
+
+.fileUpload:hover {
+    border-color: #BF865A;
+    background: #F8F9FA;
+}
+
+.uploadText {
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.uploadHint {
+    font-size: 0.8rem;
+    color: #636E72;
+}
+
+.buttonGroup {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2rem;
+}
+
+.mt4 {
+    margin-top: 1rem;
+}
+
+.hidden {
+    display: none;
+}
+.checkboxGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  
+  @media (max-width: 480px) {
+    .checkboxGrid {
+      grid-template-columns: 1fr;
+    }
+    
+    .checkboxLabel {
+      padding: 0.8rem;
+      font-size: 0.9rem;
+    }
+  }

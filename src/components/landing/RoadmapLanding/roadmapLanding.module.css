@@ -1,0 +1,71 @@
+.container {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    margin-top: 40px;
+    margin-bottom: 80px;
+}
+
+.planTitle {
+    height: 44px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 36px;
+    line-height: 44px;
+    color: #475E64;
+    margin-bottom: 40px;
+    padding-left: 10px;
+}
+
+.imageContainer {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    position: relative;
+}
+
+.roadmapImage {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.roadmapImageMobile {
+    width: 100%;
+    height: auto;
+    display: none;
+    padding: 0 40px;
+}
+
+@media (max-width: 899px) {
+    .roadmapImage {
+        display: none;
+    }
+
+    .roadmapImageMobile {
+        display: block;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .planTitle {
+        font-size: 28px;
+        line-height: 24px;
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 499px) {
+        .container {
+            display: flex;
+            height: 100%;
+            flex-direction: column;
+            margin-top: 20px;
+            margin-bottom: 40px;
+        }
+
+    .roadmapTitle {
+        font-size: 12px;
+    }
+}

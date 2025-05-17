@@ -1,0 +1,27 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto;
+    padding: 0px;
+    max-width: 1440px;
+    width: 100%;
+}
+
+.stayInTouch {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 36px;
+    line-height: 44px;
+    color: #495D65;
+    text-align: left; /* Выравнивание по левому краю */
+    padding-left: 40px; /* Добавляем отступ слева */
+}
+
+/* Адаптация для мобильных */
+@media (max-width: 480px) {
+    .stayInTouch {
+        font-size: 28px;
+        line-height: 36px;
+        padding-left: 15px;
+    }
+}

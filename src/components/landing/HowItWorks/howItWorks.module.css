@@ -1,0 +1,79 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto;
+    padding: 40px 0px;
+    max-width: 1440px;
+    width: 100%;
+}
+
+.stayInTouch {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 36px;
+    line-height: 44px;
+    color: #495D65;
+    text-align: left;
+    padding-left: 40px;
+    margin-bottom: 40px;
+}
+
+.cardsContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    width: 100%;
+}
+
+.cardWrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.cardWrapper:hover {
+    opacity: 0.9;
+    transform: scale(1.02);
+}
+
+.rightAlign {
+    justify-content: flex-end;
+}
+
+.leftAlign {
+    justify-content: flex-start;
+}
+
+/* Адаптация для мобильных */
+@media (max-width: 768px) {
+    .container {
+        padding: 0px;
+    }
+    
+    .stayInTouch {
+        font-size: 28px;
+        line-height: 36px;
+        padding-left: 0px;
+        margin-bottom: 30px;
+    }
+    
+    .cardsContainer {
+        gap: 30px;
+    }
+    
+    .cardWrapper {
+        justify-content: center !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .stayInTouch {
+        font-size: 28px;
+        line-height: 36px;
+        padding-left: 15px;
+    }
+    
+    .cardsContainer {
+        gap: 20px;
+    }
+}

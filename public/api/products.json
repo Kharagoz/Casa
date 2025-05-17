@@ -1,0 +1,434 @@
+{
+    "living": [
+      {
+        "id": "1",
+        "name": "Диван модульный",
+        "price": "9 784 ₽",
+        "image": "/images/sofa.jpg",
+        "link": "https://www.ozon.ru/product/vremya-shop-modulnyy-divan-ugol-marsel-chn-mehanizm-neraskladnoy-60h60h82-sm-slonovaya-kost-1635474685/?at=pZtp0yLO5s3BA6Anu7NEV1Bc4N1pDACNoV8Qwtp68rXL&from_sku=1635474665&oos_search=false"
+      },
+      {
+        "id": "2",
+        "name": "Журнальный столик",
+        "price": "1 659 ₽",
+        "image": "/images/table.jpg",
+        "link": "https://www.ozon.ru/product/zhurnalnyy-stol-kvadro-2-tsvet-beton-77h50h41-6-sm-908604073/?at=RltyDQl0NI9LYAnXcW0omJ2SYWnvZxtqxxo2s0llnGE"
+      },
+      {
+        "id": "3",
+        "name": "Молдавский ковер безворсовый 160*230 см",
+        "price": "16 051 ₽",
+        "image": "/images/table.jpg",
+        "link": "https://www.ozon.ru/product/moldavskiy-kover-bezvorsovyy-160-230-sm-lana-8986-69400-946010864/?at=x6tP5B0RZCVOAKmzUgRBKBXiWqrp6nhpKBVXGuXrqmNn"
+      },
+      {
+        "id": "4",
+        "name": "Кресло реклайнер с массажем",
+        "price": "27 700 ₽",
+        "image": "/images/armchair.jpg",
+        "link": "https://www.ozon.ru/product/kreslo-reklayner-s-massazhem-i-podogrevom-vibromassazhnoe-kreslo-dlya-otdyha-calviano-2160-beige-781578676/"
+      },
+      {
+        "id": "5",
+        "name": "Навесные шкафы, 213х37х173 см",
+        "price": "14 213 ₽",
+        "image": "/images/tv-stand.jpg",
+        "link": "https://www.ozon.ru/product/gostinaya-komplekt-emiliya-navesnye-shkafy-213h37h173-sm-dub-smoki-ayrish-1520000969/?at=mqtko6YPvF96NQAzcKxNBvGs4Vq9j3Sk2knY9c8q0mnZ"
+      },
+      {
+        "id": "6",
+        "name": "Пуф кожаный с хранением",
+        "price": "3 109 ₽",
+        "image": "/images/ottoman.jpg",
+        "link": "https://www.ozon.ru/product/pufik-v-prihozhuyu-s-yashchikom-dlya-hraneniya-ekokozha-studioakd-1552923997/?at=OgtELwXZ3ckjwoYRs87O4V0hEA7q8OsPxZK0JUxmxmJ"
+      },
+      {
+        "id": "7",
+        "name": "Консоль для прихожей",
+        "price": "4 155 ₽",
+        "image": "/images/console.jpg",
+        "link": "https://www.ozon.ru/product/iamloft-konsol-stol-konsolnyy-tualetnyy-loft-100h29h75-sm-1454281394/?at=k2toy40XgczGwPQxiOlVpMrtY8DXEyfDqDDW3HADWR1W"
+      },
+      {
+        "id": "8",
+        "name": "Соляная лампа с диммером света",
+        "price": "1 044 ₽",
+        "image": "/images/floor-lamp.jpg",
+        "link": "https://www.ozon.ru/product/solyanaya-lampa-s-dimmerom-sveta-svetilnik-iz-soli-ves-2-3-kg-1827179848/?at=RltyDQl0NIrnnOYLSMlOLPrsQw6o33C43ZyjnhLLr4Ko"
+      },
+      {
+        "id": "9",
+        "name": "Пуфик в прихожую",
+        "price": "3 656 ₽",
+        "image": "/images/rug.jpg",
+        "link": "https://www.ozon.ru/product/pufik-v-prihozhuyu-banketka-dlya-nog-k-kreslu-1697977316/?at=BrtzXAmRvIvnKmwlCYRnMgJTGRXA1kt9vXgPKfvjD6MY"
+      },
+      {
+        "id": "10",
+        "name": "Камин электрический",
+        "price": "10 895 ₽",
+        "image": "/images/fireplace.jpg",
+        "link": "https://www.ozon.ru/product/kamin-elektricheskiy-planta-pfp-fs600-otdelnostoyashchiy-vstraivaemyy-1044278225/?at=k2toy40XgcZZomvpCjNxQWJtQrlWKrUmjpoXEsEBxz6n"
+      }
+    ],
+    "bedroom": [
+        {
+          "id": "11",
+          "name": "Кровать двуспальная ",
+          "price": "7 253 ₽",
+          "image": "/images/bed.jpg",
+          "link": "https://www.ozon.ru/product/arca-furniture-dvuspalnaya-krovat-160h200-sm-1560438837/?at=16tLAOmB8cKrj9vDcZkvxkgIWjoQXWIpYzOkQs5wMBgo"
+        },
+        {
+          "id": "12",
+          "name": "Тумба Лагом напольная",
+          "price": "7 887 ₽",
+          "image": "/images/nightstand.jpg",
+          "link": "https://www.ozon.ru/product/tumba-lagom-mebel-45h32h55-sm-prikrovatnaya-napolnaya-v-komnatu-s-2-yashchikami-tsvet-belyy-862310807/?at=w0tgEPQVosyDAYoZTw5kN3NUJ3oDBkckLEA09ho11Pvq"
+        },
+        {
+          "id": "13",
+          "name": "Шкаф-купе 3-х створчатый",
+          "price": "51 721 ₽",
+          "image": "/images/wardrobe.jpg",
+          "link": "https://www.ozon.ru/product/shkaf-kupe-rotterdam-3h-dv-zerkalo-s-4-yashchikami-210h60h240-sm-belyy-sneg-1628372138/?at=VvtznXKkMIMmp0pMHng7RW4s0Zo0YpFpVmX41IBW4mPk"
+        },
+        {
+          "id": "14",
+          "name": "Туалетный столик с зеркалом и подсветкой",
+          "price": "14 213 ₽",
+          "image": "/images/dressing-table.jpg",
+          "link": "https://www.ozon.ru/product/tualetnyy-stolik-s-zerkalom-i-podsvetkoy-grimernyy-stol-s-5-yashchikami-1422648990/?at=46tR26W9rfq3l9P5HXZgyr7iWzq6MBiEAOM2EFL25Y3o"
+        },
+        {
+          "id": "15",
+          "name": "Комод с ящиками для одежды",
+          "price": "3 085 ₽",
+          "image": "/images/chest.jpg",
+          "link": "https://www.ozon.ru/product/komod-s-yashchikami-dlya-odezhdy-belyy-mebel-ot-sanycha-1856857775/?at=w0tgEPQVosXoYAyQFBz34k0UGlrBZLIJ2PX0mS72Ml05"
+        },
+        {
+          "id": "16",
+          "name": "Матрас ортопедический",
+          "price": "8 727 ₽",
+          "image": "/images/mattress.jpg",
+          "link": "https://www.ozon.ru/product/matras-fstore-comfort-plus-nezavisimye-pruzhiny-80h200-sm-624078149/?at=lRt6wkKPLiqvX5ynI1yq9wYt1wgXvkhW21M24IjX823w"
+        },
+        {
+          "id": "17",
+          "name": "Банкетка для спальни",
+          "price": "12 283 ₽",
+          "image": "/images/bench.jpg",
+          "link": "https://www.ozon.ru/product/banketka-dlya-spalni-polly-v-tkani-velyur-teddy-01-980mm-450mm-380mm-1675495778/?at=ywtAPJW2YTKORr2ZuN9JnlpIPwlLGohBy7vOvS5Mnv7B"
+        },
+        {
+          "id": "18",
+          "name": "Люстра",
+          "price": "2 516 ₽",
+          "image": "/images/pendant-lamp.jpg",
+          "link": "https://www.ozon.ru/product/lyustra-1318689932/?at=QktJ19ql7c7O27GWIq7xrG2UJApl81iB476AECWm1VY4"
+        },
+        {
+          "id": "19",
+          "name": "Кресло качалка",
+          "price": "10 400 ₽",
+          "image": "/images/chaise-lounge.jpg",
+          "link": "https://www.ozon.ru/product/kreslo-kachalka-s-mayatnikovym-mehanizmom-68-dzhi-lider-1510845395/?at=K8tZy9wMLcmBDwrxH2VJ8AfXy8jyPTDNWMk8cLW1g6Z"
+        },
+        {
+          "id": "20",
+          "name": "Зеркало в полный рост",
+          "price": "2 777 ₽",
+          "image": "/images/full-mirror.jpg",
+          "link": "https://www.ozon.ru/product/zerkalo-nastennoe-v-prihozhuyu-160-na-50-sm-v-polnyy-rost-1643871978/?at=NOtwq9xPoc70MEBBCxlLZvmCq114O5fjZlZYPTlODyo0"
+        }
+      ],
+      "kitchen": [
+        {
+          "id": "21",
+          "name": "Стол кухонный Домотека",
+          "price": "10 227 ₽",
+          "image": "/images/kitchen-table.jpg",
+          "link": "https://www.ozon.ru/product/stol-kuhonnyy-domoteka-oval-vals-o-1-bel-95-bel-razdvizhnoy-obedennyy-dlya-kuhni-loft-belyy-800h1200-1613735063/?at=28t026GZ7cW67jxGhkWgJx7FP430vlFWy4MmMuBP5g9D"
+        },
+        {
+          "id": "22",
+          "name": "Стул кухонный с мягким сиденьем",
+          "price": "6 177 ₽",
+          "image": "/images/kitchen-chair.jpg",
+          "link": "hhttps://www.ozon.ru/product/stulya-dlya-kuhni-komplekt-2-sht-bezhevyy-belye-nozhki-1466269316/?at=XQtkPGRXBh9GKjEYigJOr9ki5NAGKrtJRrRE7cEGEZ42"
+        },
+        {
+          "id": "23",
+          "name": "Барная стойка белый",
+          "price": "50 474 ₽",
+          "image": "/images/bar-counter.jpg",
+          "link": "https://www.ozon.ru/product/barnaya-stoyka-kraft-belyy-tsement-svetlyy-1000h900h600-s-podsvetkoy-1586444607/?at=79tnXyKAECyoYEYjiLMQjrzUl0BlRAiA7qyr5u2qz0w7"
+        },
+        {
+          "id": "24",
+          "name": "Каркас для кухни напольный",
+          "price": "3 439 ₽",
+          "image": "/images/kitchen-island.jpg",
+          "link": "https://www.ozon.ru/product/karkas-dlya-kuhni-napolnyy-universalnyy-60sm-belyy-pe-shagren-kyumen-1802968850/?at=MZtvy91qxhM0PNX6TgqR9lLcDywGY7HBvwDE1H2AlEBA"
+        },
+        {
+          "id": "25",
+          "name": "Буфет для посуды",
+          "price": "20 600 ₽",
+          "image": "/images/sideboard.jpg",
+          "link": "https://www.ozon.ru/product/stilika-bufet-93h45h184-sm-1430922252/?at=83tB5Q06OtRylWoofpYnZ4WTRwQp4rT2NXZrvfpD8DxW"
+        },
+        {
+          "id": "26",
+          "name": "Табурет барный ",
+          "price": "2 800 ₽",
+          "image": "/images/bar-stool.jpg",
+          "link": "https://www.ozon.ru/product/pavlov-factory-barnyy-stul-seryypolubarnyy-1-sht-1540879402/?at=NOtwq980Vc932lWYI6Yp5zQfQX7zzCJ1y4x5U2p3LRL"
+        },
+        {
+          "id": "27",
+          "name": "Подвесные полки для специй",
+          "price": "1 735 ₽",
+          "image": "/images/spice-shelf.jpg",
+          "link": "https://www.ozon.ru/product/polka-magnitnaya-na-holodilnik-dlya-spetsiy-belaya-ky902wh-1174161680/?at=VvtznX6x0fNwJP6ZIY0KYrOUg5My3oT7VP4y4T2ykO3A&from_sku=1174162038&oos_search=false"
+        },
+        {
+          "id": "28",
+          "name": "Вращающаяся подставка для специй",
+          "price": "521 ₽",
+          "image": "/images/cabinet-organizer.jpg",
+          "link": "https://www.ozon.ru/product/shiny-kitchen-vrashchayushchayasya-podstavka-dlya-spetsiy-krutyashchiysya-organayzer-dlya-531172214/?at=vQtrn457OtWx8P9Ys9rvGrzT8rgAlIO7g3Xpsy64QpD"
+        },
+        {
+          "id": "29",
+          "name": "Органайзер для бутылок",
+          "price": "1 339 ₽",
+          "image": "/images/wine-rack.jpg",
+          "link": "https://www.ozon.ru/product/organayzer-dlya-butylok-s-napitkami-v-holodilnik-shkaf-kuhnyu-podstavka-dlya-vina-1807662481/?at=GRt2NqR1WhLGXzK2TnkpxNLTNrm2J0FDj6JPRi2mYomN"
+        },
+        {
+          "id": "30",
+          "name": "Вешалка для кухонных полотенец",
+          "price": "325 ₽",
+          "image": "/images/towel-rack.jpg",
+          "link": "https://www.ozon.ru/product/veshalka-dlya-odezhdy-navesnaya-na-dver-1438621902/?at=lRt6wk82OfLXB9zAh0D2QKzfDXD9m4FV9WyAvtwpGvkm"
+        }
+      ],
+      "bathroom": [
+        {
+          "id": "31",
+          "name": "Зеркало с подсветкой и подогревом",
+          "price": "3 341 ₽",
+          "image": "/images/mirror.jpg",
+          "link": "https://www.ozon.ru/product/mirrorbrilliance-zerkalo-interernoe-kruglye-zerkala-s-podsvetkoy-i-podogrevom-60-sm-h-60-sm-1-sht-2072256668/?at=RltyDQ1vnhYLxBn8SgEl7A3C7ypnYKUjygEB1CyDKXBz"
+        },
+        {
+          "id": "32",
+          "name": "Полка для ванной угловая",
+          "price": "1 087 ₽",
+          "image": "/images/shelf.jpg",
+          "link": "https://www.ozon.ru/product/polka-dlya-vannoy-komnaty-uglovaya-samokleyushchayasya-bez-sverleniya-podvesnoy-organayzer-s-1575922695/?at=Z8tXqxL5PsVkjlJYcWOrDzRcAy8gpOIM6xB0tgkzxOv"
+        },
+        {
+          "id": "33",
+          "name": "Шкаф над стиральной машиной",
+          "price": "3 937 ₽",
+          "image": "/images/bathroom-cabinet.jpg",
+          "link": "https://www.ozon.ru/product/shkaf-nad-stiralnoy-mashinoy-penal-dlya-vannoy-180h64h25-1829004648/?at=99trWxXkRt2DvjWBuWq8RZvuknAGP6sR1lmjLiP693lG"
+        },
+        {
+          "id": "34",
+          "name": "Вешалка для полотенец с подогревом",
+          "price": "3 943 ₽",
+          "image": "/images/heated-rail.jpg",
+          "link": "https://www.ozon.ru/product/polotentsesushitel-elektricheskiy-derzhatel-dlya-polotenets-v-vannuyu-polki-dlya-vannoy-1843856366/?at=VvtznX6x0fNnDXr1tkD2wzMsG2YV4lTy63r4MFMGvjJP"
+        },
+        {
+          "id": "35",
+          "name": "Табурет детский пластиковый",
+          "price": "753 ₽",
+          "image": "/images/bath-stool.jpg",
+          "link": "https://www.ozon.ru/product/taburet-detskiy-plastikovyy-mamont-stulchik-podstavka-dlya-rebenka-ot-3-do-6-let-belyy-849882300/?at=Y7tjWgqLkTwqNz7PHNxrmYNhyBVlKocxRDDDvH6X9Nl2"
+        },
+        {
+          "id": "36",
+          "name": "Корзина для белья с крышкой",
+          "price": "1 500 ₽",
+          "image": "/images/laundry-basket.jpg",
+          "link": "https://www.ozon.ru/product/effehaus-korzina-dlya-belya-korzina-dlya-belya-87-l-1-sht-1066879776/?at=RltyDQ1vnhpZJR7Bt0nBP3gtGWZrnqUAKNVQMtJvK3y9"
+        },
+        {
+          "id": "37",
+          "name": "Держатель для туалетной бумаги",
+          "price": "900 ₽",
+          "image": "/images/toilet-paper-holder.jpg",
+          "link": "https://www.ozon.ru/product/derzhatel-dlya-tualetnoy-bumagi-zerkalnyy-hrom-s-polochkoy-1719669210/?at=PjtJ1ZRKvc99QRgoTrZBy1MtLn0m94IxnzqGjCpWByLV"
+        },
+        {
+          "id": "38",
+          "name": "Набор крючков для халатов",
+          "price": "753 ₽",
+          "image": "/images/hook-set.jpg",
+          "link": "https://www.ozon.ru/product/kryuchki-metallicheskie-dlya-vannoy-2-sht-serebryanye-dlya-polotenets-dlya-odezhdy-nastennye-1654430451/?at=OgtELwjp5hK6mYo3SjVJZlLFoWYjm5twjwn3LCZYkOw9"
+        },
+        {
+          "id": "39",
+          "name": "Подставка для ног в душе",
+          "price": "2 557 ₽",
+          "image": "/images/foot-rest.jpg",
+          "link": "https://www.ozon.ru/product/stupenka-podstavka-dlya-nog-1684466830/?at=OgtELwjp5hvjwWyqF5gAQvLS1n50rpSA8RMy6Ikl5RlQ"
+        },
+        {
+          "id": "40",
+          "name": "Органайзер для косметики",
+          "price": "2 079 ₽",
+          "image": "/images/cosmetic-organizer.jpg",
+          "link": "https://www.ozon.ru/product/organayzer-dlya-kosmetiki-i-melochey-bolshoy-nastolnyy-1713671965/?at=Y7tjWgqLkT87Z25WiEJRZogToGr3YksB3BGx5tmPjlnJ"
+        }
+      ],
+      "kids": [
+        {
+          "id": "41",
+          "name": "Детская кровать домик",
+          "price": "14 654 ₽",
+          "image": "/images/car-bed.jpg",
+          "link": "https://www.ozon.ru/product/krovat-domik-90h200-dzhuletta-odnospalnaya-derevyannaya-1240434662/?at=A6tGKVXNrc6zGBWqcpv1K5ztZLEWjVcGQMK7GtRJ4Xvj"
+        },
+        {
+          "id": "42",
+          "name": "Компьютерный стол регулируемый по высоте",
+          "price": "22 043 ₽",
+          "image": "/images/kids-desk.jpg",
+          "link": "https://www.ozon.ru/product/chirussun-kompyuternyy-stol-reguliruemyy-po-vysote-140h60h71-sm-1578313657/?at=6WtZ6MvrVhppKBQBiZnMwDBi4RLxRDCNWyooJhYEovj5"
+        },
+        {
+          "id": "43",
+          "name": "Стульчик для кормления",
+          "price": "3 994 ₽",
+          "image": "/images/high-chair.jpg",
+          "link": "https://www.ozon.ru/product/cinlankids-stulchik-dlya-kormleniya-rebenka-stul-dlya-kormleniya-detskiy-ot-0-transformer-1928683294/?at=57twPR7Zgc06pjLixXJx7EcO55JnDImzYl3rcgkyGOl"
+        },
+        {
+          "id": "44",
+          "name": "Стеллаж деревянный для игрушек",
+          "price": "2 209 ₽",
+          "image": "/images/toy-storage.jpg",
+          "link": "https://www.ozon.ru/product/stellazh-derevyannyy-napolnyy-dlya-knig-igrushek-1375281209/?at=NOtwq980VcWWGG7ZF1yj87Yu9kBDQvixqMqm1szX8O0w"
+        },
+        {
+          "id": "45",
+          "name": "Коврик для игр",
+          "price": "5 549 ₽",
+          "image": "/images/play-mat.jpg",
+          "link": "https://www.ozon.ru/product/kovrik-detskiy-dlya-polzaniya-razvivayushchiy-skladnoy-parklon-portable-lesnye-tropinki-200h140h1-sm-160592979/?at=z6tOYnZM8cwOv32YhRPXB96H1D7RK2uQOoy9pTvo6Jgx"
+        },
+        {
+          "id": "46",
+          "name": "Доска для рисования",
+          "price": "1 463 ₽",
+          "image": "/images/drawing-board.jpg",
+          "link": "https://www.ozon.ru/product/artabosko-doska-magnitno-markernaya-60-x-45-sm-1364667998/?at=r2t4R6Y8wt2y7ovJtALp96vIZM34kXUEDkRLjFpkAm8v"
+        },
+        {
+          "id": "47",
+          "name": "Кровать-чердак со столом",
+          "price": "28 313 ₽",
+          "image": "/images/loft-bed.jpg",
+          "link": "https://www.ozon.ru/product/nonton-krovat-cherdak-miya-a-243-8h133h180-sm-belyy-bezhevyy-519723097/?at=NOtwq980VcX6JgJgTxGmxgzf1XRYGNhNqmjJYs1X4Q17"
+        },
+        {
+          "id": "48",
+          "name": "Пуф-мешок",
+          "price": "5 427 ₽",
+          "image": "/images/bean-bag.jpg",
+          "link": "https://www.ozon.ru/product/goodpoof-kreslo-meshok-grusha-mikrovelyur-velyur-naturalnyy-razmer-xxxxl-svetlo-seryy-1594735779/?at=57twPR7ZgcnmpEOBIWl1BMJfzqq9DAukBQD4tWxpEyl"
+        },
+        {
+          "id": "49",
+          "name": "Матрас пеленальный на детский комод",
+          "price": "589₽",
+          "image": "/images/changing-table.jpg",
+          "link": "https://www.ozon.ru/product/matras-pelenalnyy-na-detskiy-komod-64h64-sm-zvezdy-serye-749607717/?at=99trWxXkRtZov1BZsWPJ6nJsWnloLLC9Qnq0kF6qgJ1E"
+        },
+        {
+          "id": "50",
+          "name": "Полка Настенная Прямая",
+          "price": "3 680 ₽",
+          "image": "/images/tree-shelf.jpg",
+          "link": "https://www.ozon.ru/product/ais-laser-polka-nastennaya-pryamaya-20h10h20-sm-5-sht-1020412749/?at=k2toy4jOYhgD7lzAcQKELPQurJLwK7U14lKZQIDXA2D5"
+        }
+      ],
+      "office": [
+        {
+          "id": "51",
+          "name": "Офисное кресло эргономичное",
+          "price": "20 214 ₽",
+          "image": "/images/office-chair.jpg",
+          "link": "https://www.ozon.ru/product/kreslo-kompyuternoe-ergonomichnoe-evolution-exo-f1-black-sinhromehanizm-setchatoe-150-kg-973737282/?at=XQtkPGRXBh0o5ETokg1jNiR9l4qGsDqgqXwhzmEG8"
+        },
+        {
+          "id": "52",
+          "name": "Рабочий стол L-образный",
+          "price": "8 053 ₽",
+          "image": "/images/desk.jpg",
+          "link": "https://www.ozon.ru/product/l-obraznyy-rabochiy-stol-s-polochnym-elementom-dlya-hraneniya-sovremennyy-kompaktnyy-rabochiy-stol-v-1978695094/?at=RltyDQ1vnhVGP9KAUZwK5Zt9Nxv36h26QmwmCM4lgzP"
+        },
+        {
+          "id": "53",
+          "name": "Шкаф для документов",
+          "price": "13 789 ₽",
+          "image": "/images/filing-cabinet.jpg",
+          "link": "https://www.ozon.ru/product/shkaf-raspashnoy-s-polkami-dlya-hraneniya-veshchey-belyy-81h53h186-1575468564/?at=K8tZy9N28hX2pK1DUGZXBRGfqG6ylyIEy5D1PIor5o9N"
+        },
+        {
+          "id": "54",
+          "name": "Подставка для монитора",
+          "price": "3 761 ₽",
+          "image": "/images/monitor-stand.jpg",
+          "link": "https://www.ozon.ru/product/podstavka-pod-monitor-s-vydvizhnym-yashchikom-slide-up-nastolnaya-metallicheskaya-tsvet-belyy-1843839520/?at=w0tgEPmG0TXONqVoigR4080CxmMDg2T6nwW7YSAnw41n"
+        },
+        {
+          "id": "55",
+          "name": "Книжная полка настенная",
+          "price": "1 150 ₽",
+          "image": "/images/wall-shelf.jpg",
+          "link": "https://www.ozon.ru/product/polka-nastennaya-navesnaya-knizhnaya-1359860195/?at=08tYX45GJcO98r4DCm3Z3OzuAQLL2gIq3pR84s039n0x"
+        },
+        {
+          "id": "56",
+          "name": "Лампа настольная с USB",
+          "price": "1 105 ₽",
+          "image": "/images/desk-lamp.jpg",
+          "link": "https://www.ozon.ru/product/svetilnik-nastolnyy-lampa-nastolnaya-dlya-shkolnika-1824143881/?at=A6tGKVXNrcBGvY3nc7XN8NpH21B7plT61zYEGhMOOQl0"
+        },
+        {
+          "id": "57",
+          "name": "Доска маркерная магнитная",
+          "price": "1 250 ₽",
+          "image": "/images/whiteboard.jpg",
+          "link": "https://www.ozon.ru/product/doska-magnitnaya-markernaya-na-stenu-attache-dlya-risovaniya-45x60-sm-plastikovaya-rama-712913259/?at=57twPR7ZgcJLYk9JcLNXoyDcAgGXBrfq2nMzji5ZRxjA"
+        },
+        {
+          "id": "58",
+          "name": "Тумба для принтера",
+          "price": "10 519 ₽",
+          "image": "/images/printer-stand.jpg",
+          "link": "https://www.ozon.ru/product/tumba-ofisnaya-dlya-igrovogo-kompyuternogo-stola-vmmgame-case-40-white-491506885/?at=83tB5Q06OtVNPlyxCAXkVxjTKwWXK3hzW69KRCzLm9V6"
+        },
+        {
+          "id": "59",
+          "name": "Диван офисный для посетителей",
+          "price": "26 699 ₽",
+          "image": "/images/reception-sofa.jpg",
+          "link": "https://www.ozon.ru/product/stool-group-pryamoy-divan-stoun-bukle-mehanizm-neraskladnoy-124h71h78-sm-slonovaya-kost-1784191329/?at=z6tOYnZM8coKDqw7TJp34yYUx6mGroiy6pGOJF6Q5ykp"
+        },
+        {
+          "id": "60",
+          "name": "Органайзер для канцелярии",
+          "price": "467 ₽",
+          "image": "/images/desk-organizer.jpg",
+          "link": "https://www.ozon.ru/product/podstavka-dlya-kantselyarskih-prinadlezhnostey-4-yacheyki-metall-belyy-tsvet-1480398783/?at=XQtkPGRXBhE0oyKXhv7Z1V6SgYx89OuRrzrrlCJmgA8Z"
+        }
+      ]
+  }
