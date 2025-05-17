@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Image from 'next/image';
 import styles from './result.module.css';
@@ -21,7 +21,8 @@ interface Product {
   store?: string;
 }
 
-export default function ResultPage() {
+// Выносим основной контент в отдельный компонент
+function ResultContent() {
   const searchParams = useSearchParams();
   const [imageData, setImageData] = useState<{url: string, blob?: string} | null>(null);
   const [originalImage, setOriginalImage] = useState<string | null>(null);
@@ -277,5 +278,21 @@ export default function ResultPage() {
         )}
       </div>
     </div>
+  );
+}
+
+// Основной компонент страницы с Suspense
+export default function ResultPage() {
+  return (
+    <Suspense fallback={
+      <div className={styles.container}>
+        <div className={styles.loading}>
+          <div className={styles.spinner}></div>
+          Загрузка...
+        </div>
+      </div>
+    }>
+      <ResultContent />
+    </Suspense>
   );
 }

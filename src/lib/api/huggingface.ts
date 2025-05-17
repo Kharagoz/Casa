@@ -23,7 +23,7 @@ interface GenerationParams {
     estimated_time?: number;
   }
   
-  const HF_TOKEN = process.env.HUGGINGFACE_TOKEN || '';
+  const HF_TOKEN = process.env.HF_TOKEN || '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';
   const BASE_URL = "https://api-inference.huggingface.co/models";
   const TRANSLATION_MODEL = "Helsinki-NLP/opus-mt-ru-en";
   

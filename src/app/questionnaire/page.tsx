@@ -74,24 +74,6 @@ export default function QuestionnairePage() {
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
-  /* Закомментирована функция загрузки изображения
-  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      if (!file.type.match('image.*')) {
-        alert('Пожалуйста, загрузите файл изображения (JPEG, PNG, WEBP)');
-        return;
-      }
-      
-      if (file.size > 5 * 1024 * 1024) {
-        alert('Файл должен быть меньше 5MB');
-        return;
-      }
-      
-      setFormData(prev => ({ ...prev, photo: file }));
-    }
-  };
-  */
 
   const nextStep = () => setStep(prev => Math.min(prev + 1, 3));
   const prevStep = () => setStep(prev => Math.max(prev - 1, 1));
@@ -140,11 +122,6 @@ export default function QuestionnairePage() {
       params.append('roomType', formData.roomType);
       params.append('style', formData.style);
       
-      /* Закомментировано, так как загрузка фото отключена
-      if (formData.photo) {
-        params.append('original', URL.createObjectURL(formData.photo));
-      }
-      */
 
       router.push(`/result?${params.toString()}`);
     } catch (error) {
