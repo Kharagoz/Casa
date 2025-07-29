@@ -1,7 +1,6 @@
 'use client';
-import { useEffect, useState, Suspense } from 'react';
+import { useEffect, useState, Suspense, useRef } from 'react';
 import { useSearchParams } from 'next/navigation';
-import Image from 'next/image';
 import styles from './result.module.css';
 import { Header } from "@/components/questionnaire/Header/index";
 
@@ -21,10 +20,36 @@ interface Product {
   store?: string;
 }
 
-// Выносим основной контент в отдельный компонент
+class BlobManager {
+  private currentBlob: { url: string; blob: Blob } | null = null;
+
+  createBlobUrl(blob: Blob): string {
+    this.cleanup();
+    const url = URL.createObjectURL(blob);
+    this.currentBlob = { url, blob };
+    return url;
+  }
+
+  getCurrentBlob(): Blob | null {
+    return this.currentBlob?.blob || null;
+  }
+
+  getCurrentUrl(): string | null {
+    return this.currentBlob?.url || null;
+  }
+
+  cleanup(): void {
+    if (this.currentBlob?.url) {
+      URL.revokeObjectURL(this.currentBlob.url);
+      this.currentBlob = null;
+    }
+  }
+}
+
 function ResultContent() {
   const searchParams = useSearchParams();
-  const [imageData, setImageData] = useState<{url: string, blob?: string} | null>(null);
+  const blobManager = useRef(new BlobManager());
+  const [displayImage, setDisplayImage] = useState<string | null>(null);
   const [originalImage, setOriginalImage] = useState<string | null>(null);
   const [timeTaken, setTimeTaken] = useState<number>(0);
   const [styleInfo, setStyleInfo] = useState<StyleInfo | null>(null);
@@ -35,99 +60,168 @@ function ResultContent() {
   const [isComparing, setIsComparing] = useState(false);
 
   useEffect(() => {
-    const savedData = sessionStorage.getItem('generatedDesign');
-    if (savedData) {
+    const loadData = async () => {
       try {
-        const parsedData = JSON.parse(savedData);
-        setImageData(parsedData);
-        sessionStorage.removeItem('generatedDesign');
-      } catch (e) {
-        console.error("Error parsing saved data:", e);
-      }
-    }
-
-    const imageParam = searchParams.get('image');
-    const originalParam = searchParams.get('original');
-    const timeParam = searchParams.get('time');
-    const roomTypeParam = searchParams.get('roomType');
-    const styleParam = searchParams.get('style');
-
-    if (imageParam) {
-      try {
-        const decodedUrl = decodeURIComponent(imageParam);
-        if (decodedUrl.startsWith('blob:') || decodedUrl.startsWith('data:')) {
-          setImageData({ url: decodedUrl });
-        } else {
-          throw new Error('Invalid image URL format');
+        // 1. Проверка параметров URL
+        const imageParam = searchParams.get('image');
+        if (imageParam) {
+          try {
+            const decodedUrl = decodeURIComponent(imageParam);
+            setDisplayImage(decodedUrl);
+          } catch (e) {
+            console.error('Failed to decode image URL:', e);
+          }
         }
-      } catch (e) {
-        console.error("Error decoding image URL:", e);
-        setError('Неверный формат изображения');
-      }
-    }
 
-    if (originalParam) setOriginalImage(decodeURIComponent(originalParam));
-    if (timeParam) setTimeTaken(parseFloat(timeParam));
-    if (roomTypeParam) setRoomType(roomTypeParam);
+        // 2. Проверка sessionStorage
+        const savedData = sessionStorage.getItem('generatedDesign');
+        if (savedData) {
+          try {
+            const { imageData, timeTaken: savedTime, roomType: savedRoomType, style: savedStyle } = JSON.parse(savedData);
+            if (imageData) {
+              setDisplayImage(imageData);  // Используем imageData напрямую
+              setTimeTaken(savedTime || 0);
+              setRoomType(savedRoomType || '');
+              
+              // Создаем blob для скачивания и шаринга
+              if (imageData.startsWith('data:image')) {
+                const response = await fetch(imageData);
+                const blob = await response.blob();
+                blobManager.current.createBlobUrl(blob);
+              }
+            }
+            sessionStorage.removeItem('generatedDesign');
+          } catch (e) {
+            console.error("Error parsing saved data:", e);
+          }
+        }
 
-    const fetchAdditionalData = async () => {
-      try {
-        const styleResponse = await fetch('/api/styles.json');
+        // 3. Загрузка остальных параметров
+        const originalParam = searchParams.get('original');
+        const timeParam = searchParams.get('time');
+        const roomTypeParam = searchParams.get('roomType');
+        const styleParam = searchParams.get('style');
+
+        if (originalParam) setOriginalImage(decodeURIComponent(originalParam));
+        if (timeParam) setTimeTaken(parseFloat(timeParam));
+        if (roomTypeParam) setRoomType(roomTypeParam);
+
+        // 4. Загрузка дополнительных данных
+        const [styleResponse, productsResponse] = await Promise.all([
+          fetch('/api/styles.json'),
+          fetch('/api/products.json')
+        ]);
+
+        if (!styleResponse.ok || !productsResponse.ok) {
+          throw new Error('Failed to load additional data');
+        }
+
         const stylesData: StyleInfo[] = await styleResponse.json();
         const selectedStyle = stylesData.find(style => style.name === styleParam);
         if (selectedStyle) setStyleInfo(selectedStyle);
 
-        const productsResponse = await fetch('/api/products.json');
         const productsData: Record<string, Product[]> = await productsResponse.json();
         setProducts(productsData[roomTypeParam || 'living'] || []);
 
       } catch (err) {
-        console.error('Error loading additional data:', err);
-        setError('Не удалось загрузить дополнительные данные');
+        console.error('Error loading data:', err);
+        setError(err instanceof Error ? err.message : 'Unknown error');
       } finally {
         setIsLoading(false);
       }
     };
 
-    fetchAdditionalData();
+    loadData();
+
+    return () => {
+      blobManager.current.cleanup();
+    };
   }, [searchParams]);
 
-  const handleDownload = () => {
-    if (!imageData?.url) return;
+  // Сохранение в sessionStorage с преобразованием blob в base64
+  useEffect(() => {
+    const saveToStorage = async () => {
+      const blob = blobManager.current.getCurrentBlob();
+      if (blob) {
+        try {
+          // Конвертируем blob в base64
+          const reader = new FileReader();
+          reader.readAsDataURL(blob);
+          reader.onloadend = () => {
+            const base64data = reader.result;
+            sessionStorage.setItem('generatedDesign', JSON.stringify({
+              imageData: base64data,
+              timeTaken,
+              roomType
+            }));
+          };
+        } catch (e) {
+          console.error('Error saving to storage:', e);
+        }
+      }
+    };
+
+    saveToStorage();
+  }, [timeTaken, roomType]);
+
+  const totalPrice = products.reduce((sum: number, product: Product) => {
+    const priceValue = parseInt(product.price.replace(/\D/g, '') || '0');
+    return sum + (isNaN(priceValue) ? 0 : priceValue);
+  }, 0);
+
+  const productGroups = products.reduce((groups: Record<string, Product[]>, product: Product) => {
+    const category = product.category || 'Другое';
+    if (!groups[category]) {
+      groups[category] = [];
+    }
+    groups[category].push(product);
+    return groups;
+  }, {} as Record<string, Product[]>);
+
+  const handleDownload = async () => {
+    const blob = blobManager.current.getCurrentBlob();
+    if (!blob) return;
     
-    const link = document.createElement('a');
-    link.href = imageData.url;
-    link.download = `design-${new Date().getTime()}.jpg`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+    try {
+      const url = blobManager.current.createBlobUrl(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `design-${new Date().getTime()}.png`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 100);
+    } catch (err) {
+      console.error('Download failed:', err);
+      setError('Не удалось скачать изображение');
+    }
   };
 
   const handleShare = async () => {
-    if (!imageData?.url) return;
+    const blob = blobManager.current.getCurrentBlob();
+    if (!blob) return;
     
     try {
-      const response = await fetch(imageData.url);
-      const blob = await response.blob();
-      
       if (navigator.share) {
         await navigator.share({
           title: 'Мой дизайн интерьера',
           text: 'Посмотрите дизайн, который я создал с помощью DesignAI',
-          files: [new File([blob], 'design.jpg', { type: 'image/jpeg' })]
+          files: [new File([blob], 'design.png', { type: 'image/png' })]
         });
       } else {
+        const url = blobManager.current.createBlobUrl(blob);
         const link = document.createElement('a');
-        link.href = imageData.url;
+        link.href = url;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 100);
       }
     } catch (err) {
       console.error('Error sharing:', err);
-      alert('Не удалось поделиться изображением. Попробуйте скачать его.');
+      setError('Не удалось поделиться изображением. Попробуйте скачать его.');
     }
   };
 
@@ -136,13 +230,13 @@ function ResultContent() {
       <div className={styles.container}>
         <div className={styles.error}>{error}</div>
         <button 
-          onClick={() => window.location.reload()} 
+          onClick={() => window.location.href = '/questionnaire'} 
           className={styles.button}
         >
-          Попробовать снова
+          Вернуться к генерации
         </button>
       </div>
-    );
+    ); 
   }
 
   if (isLoading) {
@@ -155,15 +249,6 @@ function ResultContent() {
       </div>
     );
   }
-
-  const productGroups = products.reduce((groups, product) => {
-    const category = product.category || 'Другое';
-    if (!groups[category]) {
-      groups[category] = [];
-    }
-    groups[category].push(product);
-    return groups;
-  }, {} as Record<string, Product[]>);
 
   return (
     <div className={styles.pageWrapper}>
@@ -181,25 +266,26 @@ function ResultContent() {
                   src={originalImage} 
                   alt="Original room" 
                   className={styles.image}
-                  style={{ width: '100%', height: 'auto' }}
-                  onError={() => setError('Не удалось загрузить исходное изображение')}
+                  onError={() => setOriginalImage(null)}
                 />
               </div>
             </div>
           )}
           
-          {imageData?.url ? (
+          {displayImage ? (
             <div className={styles.imageWrapper}>
               <h3 className={styles.imageTitle}>
                 {isComparing && originalImage ? 'Ваш новый дизайн' : 'Результат'}
               </h3>
               <div className={styles.imageBox}>
                 <img
-                  src={imageData.url} 
+                  src={displayImage} 
                   alt="Generated design" 
                   className={styles.image}
-                  style={{ width: '100%', height: 'auto' }}
-                  onError={() => setError('Не удалось загрузить результат генерации')}
+                  onError={(e) => {
+                    console.error('Failed to load image');
+                    setDisplayImage(null);
+                  }}
                 />
               </div>
             </div>
@@ -214,17 +300,25 @@ function ResultContent() {
           <button 
             onClick={handleDownload} 
             className={styles.button}
-            disabled={!imageData}
+            disabled={!blobManager.current.getCurrentBlob()}
           >
             Скачать дизайн
           </button>
           <button 
             onClick={handleShare} 
             className={`${styles.button} ${styles.shareButton}`}
-            disabled={!imageData}
+            disabled={!blobManager.current.getCurrentBlob()}
           >
             Поделиться
           </button>
+          {originalImage && (
+            <button
+              onClick={() => setIsComparing(!isComparing)}
+              className={styles.button}
+            >
+              {isComparing ? 'Скрыть сравнение' : 'Сравнить с оригиналом'}
+            </button>
+          )}
         </div>
 
         {styleInfo && (
@@ -247,31 +341,29 @@ function ResultContent() {
             <div className={styles.budgetHeader}>
               <h2 className={styles.budgetTitle}>Рекомендуемые товары</h2>
               <div className={styles.budgetTotal}>
-                Общая стоимость: ₽{products.reduce((sum, product) => sum + parseInt(product.price.replace(/\D/g, '')), 0).toLocaleString()}
+                Общая стоимость: ₽{totalPrice.toLocaleString()}
               </div>
             </div>
             
             <div className={styles.purchaseList}>
               {Object.entries(productGroups).map(([category, categoryProducts]) => (
-                categoryProducts.length > 0 && (
-                  <div key={category} className={styles.purchaseCategory}>
-                    <div className={styles.categoryTitle}>{category}</div>
-                    {categoryProducts.map(product => (
-                      <div key={product.id} className={styles.purchaseItem}>
-                        <a 
-                          href={product.link} 
-                          target="_blank" 
-                          rel="noopener noreferrer"
-                          className={styles.purchaseLink}
-                        >
-                          {product.name}
-                          {product.store && <span className={styles.storeBadge}>{product.store}</span>}
-                        </a>
-                        <span className={styles.itemPrice}>₽{product.price}</span>
-                      </div>
-                    ))}
-                  </div>
-                )
+                <div key={category} className={styles.purchaseCategory}>
+                  <div className={styles.categoryTitle}>{category}</div>
+                  {categoryProducts.map((product) => (
+                    <div key={product.id} className={styles.purchaseItem}>
+                      <a 
+                        href={product.link} 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className={styles.purchaseLink}
+                      >
+                        {product.name}
+                        {product.store && <span className={styles.storeBadge}>{product.store}</span>}
+                      </a>
+                      <span className={styles.itemPrice}>₽{product.price}</span>
+                    </div>
+                  ))}
+                </div>
               ))}
             </div>
           </div>
@@ -281,7 +373,6 @@ function ResultContent() {
   );
 }
 
-// Основной компонент страницы с Suspense
 export default function ResultPage() {
   return (
     <Suspense fallback={

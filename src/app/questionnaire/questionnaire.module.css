@@ -24,7 +24,7 @@
 .headerContainer {
     max-width: 800px;
     margin: 0 auto;
-    padding: 2rem 2rem 0;
+    padding: 0;
     text-align: center;
 }
 
@@ -40,7 +40,7 @@
     font-size: 1rem;
     color: #6E8894;
     font-family: 'Montserrat', sans-serif;
-    margin-bottom: 2rem;
+    margin-bottom: 1.5rem;
 }
 
 
@@ -56,7 +56,7 @@
     display: flex;
     justify-content: center;
     gap: 1.5rem;
-    margin-bottom: 3rem;
+    margin-bottom: 1.5rem;
 }
 
 .stepIndicator {
@@ -87,13 +87,12 @@
 .sectionTitle {
     font-size: 1.5rem;
     font-weight: 500;
-    
     margin-bottom: 0.5rem;
-    color: #000000;
+    color: #222 !important;
 }
 
 .sectionSubtitle {
-    color: #485C65;
+    color: #485C65 !important;
     margin-bottom: 1rem;
     font-size: 0.9rem;
 }
@@ -114,6 +113,9 @@
     border-radius: 8px;
     cursor: pointer;
     transition: all 0.2s;
+    color: #222 !important;
+    font-size: 1rem;
+    background: #fff;
 }
 
 .radioLabel:hover {
@@ -136,6 +138,9 @@
     border-radius: 8px;
     cursor: pointer;
     transition: all 0.2s;
+    color: #222 !important;
+    font-size: 1rem;
+    background: #fff;
 }
 
 .checkboxLabel:hover {
@@ -149,6 +154,8 @@
     border-radius: 8px;
     font-size: 1rem;
     margin-top: 0.5rem;
+    color: #222 !important;
+    background: white;
 }
 
 .textarea {
@@ -159,6 +166,8 @@
     border-radius: 8px;
     font-size: 1rem;
     resize: vertical;
+    color: #222 !important;
+    background: white;
 }
 
 .fileUpload {
@@ -217,3 +226,55 @@
       font-size: 0.9rem;
     }
   }
+
+.generationOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.generationProgress {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  width: 80%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.progressBar {
+  height: 4px;
+  background: #4CAF50;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+  margin-bottom: 10px;
+}
+
+.progressText {
+  color: #333;
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+@media (max-width: 480px) {
+  .radioLabel, .checkboxLabel {
+    font-size: 0.95rem;
+    padding: 0.7rem;
+  }
+  .sectionTitle {
+    font-size: 1.2rem;
+  }
+  .mainTitle {
+    font-size: 26px;
+  }
+  .subTitle {
+    font-size: 16px;
+  }
+}

@@ -29,6 +29,7 @@ export default function QuestionnairePage() {
   const router = useRouter();
   const [step, setStep] = useState(1);
   const [isGenerating, setIsGenerating] = useState(false);
+  const [generationProgress, setGenerationProgress] = useState(0);
   const [formData, setFormData] = useState({
     roomType: '',
     roomSize: '',
@@ -80,12 +81,21 @@ export default function QuestionnairePage() {
 
   const handleSubmit = async () => {
     setIsGenerating(true);
+    setGenerationProgress(0);
+    
+    // Имитация прогресса генерации
+    const progressInterval = setInterval(() => {
+      setGenerationProgress(prev => {
+        if (prev >= 85) return prev; // Оставляем больше места для реального завершения
+        return prev + 5;  // Медленнее увеличиваем прогресс
+      });
+    }, 3000);  // Увеличиваем интервал
+
     try {
       if (!formData.roomType || !formData.roomSize || !formData.style) {
         throw new Error('Пожалуйста, заполните все обязательные поля');
       }
 
-      // Улучшенное описание для гостиной
       const roomDescription = formData.roomType === 'living' 
         ? 'просторная гостиная с диваном, журнальным столиком и телевизором' 
         : formData.roomType;
@@ -99,36 +109,54 @@ export default function QuestionnairePage() {
           formData.notes, 
           formData.unwantedColors && `Не использовать: ${formData.unwantedColors}`,
           formData.budget && `Бюджет: ${formData.budget}`
-        ].filter(Boolean).join('. '),
-        // photo: formData.photo || undefined // Закомментировано
+        ].filter(Boolean).join('. ')
       };
 
-      // Всегда используем buildEmptyRoomPrompt, так как загрузка фото отключена
       const prompt = buildEmptyRoomPrompt(roomData);
+      // Оптимизируем промпт для лучшей генерации
+      const optimizedPrompt = `${prompt}, high quality, 8k, photorealistic, interior design, architectural visualization`;
+      console.log('Sending prompt:', optimizedPrompt);
 
       const generationParams: GenerationParams = {
-        prompt,
-        // image: formData.photo || undefined, // Закомментировано
+        prompt: optimizedPrompt,
         strength: 0.7,
-        guidanceScale: 12, // Увеличено для более точного следования промпту
-        steps: 50
+        guidanceScale: 7.5,  // Уменьшаем значение для более быстрой генерации
+        steps: 20  // Уменьшаем количество шагов
       };
 
       const result = await generateDesign(generationParams);
-      
-      const params = new URLSearchParams();
-      params.append('image', result.imageUrl);
-      params.append('time', result.timeTaken.toString());
-      params.append('roomType', formData.roomType);
-      params.append('style', formData.style);
-      
+      console.log('Generation result:', result);
 
-      router.push(`/result?${params.toString()}`);
+      if (result.error) {
+        throw new Error(result.error);
+      }
+
+      if (!result.imageUrl) {
+        throw new Error('Не удалось получить изображение от сервера');
+      }
+
+      // Устанавливаем прогресс в 100% перед сохранением
+      setGenerationProgress(100);
+
+      // Небольшая задержка перед сохранением, чтобы пользователь увидел 100%
+      await new Promise(resolve => setTimeout(resolve, 500));
+
+      // Сохраняем результат в sessionStorage
+      sessionStorage.setItem('generatedDesign', JSON.stringify({
+        imageData: result.imageUrl,
+        timeTaken: result.timeTaken,
+        roomType: formData.roomType,
+        style: formData.style
+      }));
+
+      router.push('/result');
     } catch (error) {
       console.error('Ошибка генерации:', error);
-      alert(error instanceof Error ? error.message : 'Произошла ошибка при генерации дизайна');
+      alert(error instanceof Error ? error.message : 'Произошла ошибка при генерации дизайна. Пожалуйста, попробуйте еще раз.');
     } finally {
+      clearInterval(progressInterval);
       setIsGenerating(false);
+      setGenerationProgress(0);
     }
   };
 
@@ -329,6 +357,19 @@ export default function QuestionnairePage() {
           )}
         </div>
       </div>
+      {isGenerating && (
+        <div className={styles.generationOverlay}>
+          <div className={styles.generationProgress}>
+            <div 
+              className={styles.progressBar}
+              style={{ width: `${generationProgress}%` }}
+            />
+            <div className={styles.progressText}>
+              Генерация дизайна: {generationProgress}%
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

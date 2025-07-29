@@ -50,7 +50,7 @@
 @media (max-width: 768px) {
 
     .planTitle {
-        font-size: 28px;
+        font-size: 30px;
         line-height: 24px;
         margin-bottom: 20px;
     }
@@ -61,11 +61,11 @@
             display: flex;
             height: 100%;
             flex-direction: column;
-            margin-top: 20px;
+            margin-top: 60px;
             margin-bottom: 40px;
         }
 
     .roadmapTitle {
-        font-size: 12px;
+        font-size: 14px;
     }
 }

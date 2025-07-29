@@ -12,7 +12,7 @@
     padding: 2rem;
     color: #333;
     font-family: 'Montserrat', sans-serif;
-    margin-top: 70 px;
+    margin-top: 70px;
 }
 
 .title {
@@ -164,7 +164,7 @@
 .image {
     width: 100%;
     height: auto;
-    object-fit: cover;
+    display: block;
 }
 
 .actions {
